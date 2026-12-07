@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "recorder": {
+      "command": "${RECORDER_MCP:-/Applications/Recorder.app/Contents/Resources/recorder-mcp}"
+    }
+  }
+}

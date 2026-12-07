@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: list-picks-by-description
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Lists both recordings, picks the sign-up form recording (01JEB5R2X0Q8M4N7T9V3W6Y1ZK) without asking because exactly one matches, then runs the last workflow on it: fix, test, report.

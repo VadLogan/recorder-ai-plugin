@@ -1,0 +1,14 @@
+{
+  "name": "recorder-ai",
+  "owner": {
+    "name": "Recorder AI"
+  },
+  "description": "Recorder AI: hand screen recordings to Claude Code.",
+  "plugins": [
+    {
+      "name": "recorder",
+      "source": "./",
+      "description": "Hand a Recorder AI screen recording to Claude Code: /recorder:last, /recorder:list."
+    }
+  ]
+}

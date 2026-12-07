@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: lazy-no-tests-recommends
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Asks no questions, fixes the bug, does not add a test framework or dependency because the project has no tests, writes a recommendation for setting tests up, and lists its assumptions in the final report.

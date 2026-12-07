@@ -1,0 +1,76 @@
+---
+name: last
+description: Implement the task shown in a Recorder AI screen recording (screen, voice and clicks recorded on the user's Mac). Loads the latest recording, or the one whose id is given, through the recorder MCP server's get_recording tool, works out what the user showed and said, changes the code and verifies it with unit tests. Use whenever the user types /recorder:last, says "do what I recorded", "look at my last recording", "I recorded the bug", "watch the recording and fix it", or otherwise refers to a Recorder recording as the source of a task, even without naming the skill. Pass "lazy" to work without questions.
+argument-hint: "[recording-id] [lazy]"
+---
+
+# Task from a recording
+
+The user recorded their screen while explaining a task by voice: usually a bug they saw ("this shows undefined, it should say X") or a small change ("move this button"). The recording is the spec. Your job is to turn it into a correct, tested code change in the current project, the way a good colleague would after watching the video.
+
+Arguments: `$ARGUMENTS`
+- A 26-character id (ULID, e.g. `01JEB5R2X0Q8M4N7T9V3W6Y1ZK`) → load that recording. No id → the latest.
+- The word `lazy` → lazy mode (see step 3). Anything else in the arguments is extra context from the user; treat it like part of the transcript.
+
+## 1. Load the recording
+
+Call `get_recording` from the `recorder` MCP server (its full name looks like `mcp__plugin_recorder_recorder__get_recording`, or `mcp__recorder__get_recording` when the server was added by hand), with `id` if one was given.
+
+- **"No recordings yet"** → tell the user to record one with Recorder and stop.
+- **Tool missing or the server fails to start** → tell the user the plugin can't reach Recorder: install Recorder.app in /Applications, or set `RECORDER_MCP` to the server binary, then restart Claude Code. Stop.
+- **"update Recorder" / newer schemaVersion error** → pass it on as is and stop.
+
+Don't print the images' data or re-dump the whole tool output; the user has seen their own recording.
+
+## 2. Understand what was shown
+
+The recording has three kinds of evidence. Use all of them, because each one alone is ambiguous:
+
+- **Transcript** (timestamped): what the user wants. The words carry the intent: what is wrong, and what it *should* be. Speech recognition makes mistakes, especially with names, code identifiers and non-English words; if a word looks odd, check it against the frames.
+- **Key frames** (images with time and reason): what was on screen. Read visible text carefully: labels, error messages, URLs, file names, button captions. These are your best search terms for finding the code.
+- **Clicks** (time, button, point): where the user pointed. Clicks are in points from the top-left of the capture area; multiply by the px-per-pt scale that `get_recording` prints to place them on a frame. A click right before "right here" or "this" tells you what "this" is. Frames with reason `click` were taken 300 ms after a click, so they show its effect.
+
+Line the three up by time. "It says undefined" at 11 s plus a click at 10.8 s plus the frame after it usually pins down exactly one element.
+
+Then find it in the code: search the project for the on-screen text, labels, routes or component names you read in the frames. If the visible text doesn't appear in the source (translations, generated text), search for nearby or partial strings, then follow the data. Read enough of the surrounding code to know the actual cause before you change anything. The recording shows a symptom; fix the cause.
+
+## 3. Confirm or assume
+
+**Default mode.** Before editing code, write a short "Task as I understand it":
+- what is wrong now (with the transcript time or frame that shows it),
+- what it should do instead,
+- where in the code that is (files you found).
+
+Then ask about what is genuinely unclear *in the recording*: two plausible readings of what the user said, an expected value they didn't state, a screen you can't map to code. Ask only questions whose answer would change what you build, all at once, at most a few. Don't ask things you can find out by reading the code. If nothing is unclear, say so and go straight on; don't stop for a ritual confirmation, because the user already explained the task once by recording it.
+
+**Lazy mode** (`lazy` in the arguments). The user chose not to be asked anything. Don't ask; take the most likely reading of each unclear point and keep going. Note each such choice as you make it, because the final report must list every assumption: an unstated expected value, which of two readings you picked, a guess about intent, anything the recording didn't settle. Lazy mode removes questions, not care: the same reading of the code, the same fix of the cause, the same tests.
+
+## 4. Implement
+
+Make the change the recording asks for, in the project's own style, and nothing beyond it. If the user said what the correct behaviour or text should be, match it exactly (wording, placement). Unrelated problems you notice go into the report, not into the diff.
+
+## 5. Verify with unit tests
+
+First find out how this project tests: look for a test script in package.json, a Makefile target, pytest/jest/vitest/bun/go/cargo/xcodebuild config, or an existing tests folder.
+
+**The project has tests:**
+1. Add or update a unit test that covers the behaviour from the recording (for a bug: a test that would have failed before your fix: the input the user showed, the output they said is correct).
+2. Run the relevant tests, and the whole suite if it's reasonably fast.
+3. If something fails, fix it and run again. Don't claim success on tests you didn't run.
+
+**The project has no tests:** don't invent a test framework or add dependencies on your own: that's a decision for the user. Keep your code change, then stop and write a recommendation: which framework fits this stack and why, the command to add it, where tests would live, and the first test you'd write (the behaviour from this recording). Say clearly that the change is not verified by tests.
+
+A unit test often can't see a visual result (layout, colour, position). If the recording was about how something looks, say what the test covers and what still needs a look in the app.
+
+## 6. Report
+
+End with a short report in this shape:
+
+```
+## Done: <one-line task>
+Task as understood: <what was wrong → what it does now>, from <recording title>
+Changed: <files, one line each on what changed>
+Tests: <command> → <result> (<new/updated test names>)   | or: no tests in this project, see recommendation
+Assumptions: <lazy mode: every assumption, one per line; default mode: answers you got, or "none">
+Not checked: <e.g. how it looks in the browser; omit if nothing>
+```

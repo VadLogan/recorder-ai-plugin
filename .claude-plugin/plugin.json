@@ -1,0 +1,15 @@
+{
+  "name": "recorder",
+  "version": "0.1.0",
+  "description": "Hand a Recorder AI screen recording (screen, voice, clicks) to Claude Code and get the task it shows implemented and tested.",
+  "license": "MIT",
+  "keywords": [
+    "recording",
+    "screen",
+    "mcp",
+    "macos"
+  ],
+  "author": {
+    "name": "Recorder AI"
+  }
+}

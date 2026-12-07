@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: default-fixes-signup-error
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Loads the latest recording, states the task (short-password error shows undefined under the button; should show 'Password must be at least 8 characters' under the password field), asks nothing because the recording is clear, fixes the cause in validate.ts and signup.ts, adds a test and runs bun test green, then reports.
