@@ -24,6 +24,6 @@ If the project has no tests, the agent doesn't add a framework on its own: it st
 
 ## Development
 
-The server path defaults to `/Applications/Recorder.app/Contents/Resources/recorder-mcp`; set `RECORDER_MCP` to another executable to override it. Try the plugin from a checkout with `claude --plugin-dir .`.
+The server path defaults to `/Applications/Recorder.app/Contents/Resources/recorder-mcp`; set `RECORDER_MCP` to another executable to override it. Try the plugin from a checkout with `claude --plugin-dir .`. Step-by-step local install (server from source, no Recorder.app): `docs/local-setup.md` in the root `recorder-ai` folder.
 
 Evals for each skill are in `skills/*/evals/` (the `claude plugin eval` layout).
