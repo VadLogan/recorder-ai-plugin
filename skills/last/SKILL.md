@@ -22,6 +22,8 @@ Call `get_recording` from the `recorder` MCP server (its full name looks like `m
 
 Don't print the images' data or re-dump the whole tool output; the user has seen their own recording.
 
+Open your first reply after loading with one line, `🤖 Watched “<title>” (<m:ss>, <n> clicks).` (zero clicks: `no clicks`), with the title, length and click count from the tool output, then go on with what you understood (step 2). Once per task, not on later turns.
+
 ## 2. Understand what was shown
 
 The recording has three kinds of evidence. Use all of them, because each one alone is ambiguous:
