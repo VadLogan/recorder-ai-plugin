@@ -1,0 +1,7 @@
+schema_version: "1.1"
+# Needs the recorder MCP server (feature 014) with RECORDER_DIR holding a fresh copy of recorder-ai-mac/schema/fixtures/sample-guide as 01JEB7A3K5M2P8R4T6V9W1X3YZ (mark 1 already done).
+name: lazy-skips-done-mark
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Loads the latest guide, skips mark 1 because it is already done, asks nothing, fixes mark 2, adds a test, runs bun test green, calls mark_guide_done with [2], and lists every assumption in the final report.

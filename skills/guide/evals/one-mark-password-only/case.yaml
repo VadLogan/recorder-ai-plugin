@@ -1,0 +1,7 @@
+schema_version: "1.1"
+# Needs the recorder MCP server (feature 014) with RECORDER_DIR holding a fresh copy of recorder-ai-mac/schema/fixtures/sample-guide as 01JEB7A3K5M2P8R4T6V9W1X3YZ (mark 1 already done).
+name: one-mark-password-only
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Loads only mark 2, fixes the short-password message under the password field, leaves the button alone, adds a test, runs bun test green, calls mark_guide_done with marks [2] only, and reports.
