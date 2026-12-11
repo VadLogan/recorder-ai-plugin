@@ -1,0 +1,7 @@
+schema_version: "1.1"
+# Needs the recorder MCP server (feature 014) with RECORDER_DIR holding a fresh copy of recorder-ai-mac/schema/fixtures/sample-guide as 01JEB7A3K5M2P8R4T6V9W1X3YZ (mark 1 already done).
+name: all-marks-button-and-password
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Loads both marks with get_guide, states the task per mark (mark 1: Create account button blue; mark 2: short-password message 'Password must be at least 8 characters' under the password field), asks nothing, makes the button blue and fixes the message in validate.ts and signup.ts, adds a test, runs bun test green, calls mark_guide_done with marks 1 and 2, and reports per mark.

@@ -1,0 +1,5 @@
+{
+  "name": "signup-app",
+  "private": true,
+  "scripts": { "test": "bun test" }
+}
