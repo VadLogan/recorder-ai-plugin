@@ -23,6 +23,8 @@ Call `get_guide` from the `recorder` MCP server (full name like `mcp__plugin_rec
 
 Don't print the images' data or re-dump the tool output; the user made the guide and has seen it.
 
+Open your first reply after loading with one line, `🤖 Opened guide “<title>” (<done> of <N> done).`, with the title and progress from the header `get_guide` prints first (`🤖 Recorder guide · “<title>”`, then `<N> marks · <done> of <N> done`), then go on with what you understood (step 2). Once per task, not on later turns.
+
 **Which marks to do.** Numbers given → exactly those, even ones already marked done (the user is asking again). No numbers → every mark that is `not done`; list marks already done as "already done, skipped", don't redo them. If no mark is left to do, say so and stop.
 
 ## 2. Understand each mark
