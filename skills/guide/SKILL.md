@@ -15,6 +15,8 @@ Arguments: `$ARGUMENTS`
 
 ## 1. Load the guide
 
+Just before loading, read the clock with `date +%s` in Bash and keep the value.
+
 Call `get_guide` from the `recorder` MCP server (full name like `mcp__plugin_recorder_recorder__get_guide`, or `mcp__recorder__get_guide` when the server was added by hand), with `id` if one was given and `marks` as a list of integers if numbers were given (`[2, 3]`).
 
 - **"No guides yet"** → tell the user to make one with Recorder (Guide in the capture bar) and stop.
@@ -23,7 +25,10 @@ Call `get_guide` from the `recorder` MCP server (full name like `mcp__plugin_rec
 
 Don't print the images' data or re-dump the tool output; the user made the guide and has seen it.
 
-Open your first reply after loading with one line, `🤖 Opened guide “<title>” (<done> of <N> done).`, with the title and progress from the header `get_guide` prints first (`🤖 Recorder guide · “<title>”`, then `<N> marks · <done> of <N> done`), then go on with what you understood (step 2). Once per task, not on later turns.
+Open your first reply after loading with one line, `🤖 Opened guide “<title>” (<done> of <N> done) · read in <m:ss>, ~<n> tokens.`, e.g. `🤖 Opened guide “Blue button” (1 of 3 done) · read in 1:05, ~5.1k tokens.`, then go on with what you understood (step 2). Once per task, not on later turns.
+- Title and progress come from the header `get_guide` prints first (`🤖 Recorder guide · “<title>”`, then `<N> marks · <done> of <N> done`).
+- `read in` is the time from the clock reading before loading to a second `date +%s` reading taken once you understand the marks (end of step 2, before any question or code change), as m:ss.
+- The tokens come from the line `About <n> tokens in this result (estimate).` at the end of the tool's text block, shortened: under 1000 as is (`~640`), otherwise in thousands with one decimal (`5120` → `~5.1k`). If there is no such line (older Recorder), leave out `, ~<n> tokens`.
 
 **Which marks to do.** Numbers given → exactly those, even ones already marked done (the user is asking again). No numbers → every mark that is `not done`; list marks already done as "already done, skipped", don't redo them. If no mark is left to do, say so and stop.
 
