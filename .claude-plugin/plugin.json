@@ -1,6 +1,6 @@
 {
   "name": "recorder",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Hand a Recorder AI screen recording (screen, voice, clicks) to Claude Code and get the task it shows implemented and tested.",
   "license": "MIT",
   "keywords": [

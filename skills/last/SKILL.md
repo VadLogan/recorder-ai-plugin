@@ -14,6 +14,8 @@ Arguments: `$ARGUMENTS`
 
 ## 1. Load the recording
 
+Just before loading, read the clock with `date +%s` in Bash and keep the value.
+
 Call `get_recording` from the `recorder` MCP server (its full name looks like `mcp__plugin_recorder_recorder__get_recording`, or `mcp__recorder__get_recording` when the server was added by hand), with `id` if one was given.
 
 - **"No recordings yet"** → tell the user to record one with Recorder and stop.
@@ -22,7 +24,10 @@ Call `get_recording` from the `recorder` MCP server (its full name looks like `m
 
 Don't print the images' data or re-dump the whole tool output; the user has seen their own recording.
 
-Open your first reply after loading with one line, `🤖 Watched “<title>” (<m:ss>, <n> clicks).` (zero clicks: `no clicks`), with the title, length and click count from the tool output, then go on with what you understood (step 2). Once per task, not on later turns.
+Open your first reply after loading with one line, `🤖 Watched “<title>” (<m:ss>, <n> clicks) · read in <m:ss>, ~<n> tokens.` (zero clicks: `no clicks`), e.g. `🤖 Watched “Signup error” (0:24, 3 clicks) · read in 0:42, ~8.4k tokens.`, then go on with what you understood (step 2). Once per task, not on later turns.
+- Title, length and click count come from the tool output.
+- `read in` is the time from the clock reading before loading to a second `date +%s` reading taken once you understand the task (end of step 2, before any question or code change), as m:ss.
+- The tokens come from the line `About <n> tokens in this result (estimate).` at the end of the tool's first text block, shortened: under 1000 as is (`~640`), otherwise in thousands with one decimal (`8412` → `~8.4k`). If there is no such line (older Recorder), leave out `, ~<n> tokens`: `🤖 Watched “Signup error” (0:24, 3 clicks) · read in 0:42.`
 
 ## 2. Understand what was shown
 
