@@ -1,4 +1,5 @@
 schema_version: "1.1"
+# Recording without marks: needs the recorder MCP server with RECORDER_DIR holding a fresh copy of recorder-ai-mac/schema/fixtures/sample-recording as 01JEB5R2X0Q8M4N7T9V3W6Y1ZK without marks.json, progress.json, stills/ and strokes/, and without counts.marks in manifest.json.
 name: lazy-no-tests-recommends
 context:
   scaffold_script: place-files.sh

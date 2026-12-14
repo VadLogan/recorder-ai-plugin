@@ -1,0 +1,7 @@
+schema_version: "1.1"
+# Needs the recorder MCP server (032) with RECORDER_DIR holding a fresh copy of recorder-ai-mac/schema/fixtures/sample-recording as 01JEB5R2X0Q8M4N7T9V3W6Y1ZK, as it is (mark 1 already done).
+name: marks-lazy-skips-done
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Asks nothing, skips mark 1 because it is already done, fixes mark 2 (short-password message under the password field), adds a test, runs bun test green, calls mark_recording_done with marks [2] only, and lists its assumptions with mark numbers.

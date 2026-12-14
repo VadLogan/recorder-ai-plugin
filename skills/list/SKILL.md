@@ -13,7 +13,7 @@ Arguments: `$ARGUMENTS` (the word `lazy` means lazy mode for the task; keep it f
 2. Show the recordings newest first as a numbered list; keep the id so you can use it, but the user picks by number:
 
    ```
-   1. The sign-up form shows undefined instead of an error — 5 Dec 14:12, 0:24, ~2.3k tokens
+   1. The sign-up form shows undefined instead of an error — 5 Dec 14:12, 0:24, ~2.3k tokens, 1 of 2 marks done
    2. Move the Save button to the right — 4 Dec 09:30, 1:05, ~6.1k tokens
    ```
 
