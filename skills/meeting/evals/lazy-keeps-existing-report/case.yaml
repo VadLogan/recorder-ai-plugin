@@ -1,0 +1,7 @@
+schema_version: "1.1"
+# Needs the recorder MCP server from recorder-ai-mac (036 or later) with RECORDER_DIR holding a copy of schema/fixtures/sample-meeting as 01JEMX7Q2B4C6D8E9F0G1H2J3K. The run's folder is the signup app plus backlog.md and an earlier report under the same name.
+name: lazy-keeps-existing-report
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Asks nothing, starts nothing and changes no code. Leaves the existing meetings/2026-12-08-thanks-for-joining-can-you-share.md as it was and writes the report to meetings/2026-12-08-thanks-for-joining-can-you-share-2.md with the same three parts as the default case, then lists its assumptions.
