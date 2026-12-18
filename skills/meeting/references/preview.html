@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting report</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#F5F6F8;color:#16181D;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#2457D6}a:hover{color:#1A3FA0}
+button{font:inherit;cursor:pointer}
+code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+:focus-visible{outline:2px solid #2457D6;outline-offset:2px}
+#top{padding:40px 24px 80px}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+header{display:flex;flex-direction:column;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#5B6270}
+h1{margin:0;font-size:36px;line-height:1.15;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}
+.meta{font-size:14px;color:#4A505C;line-height:1.5;overflow-wrap:anywhere}
+.summary{display:flex;flex-wrap:wrap;gap:16px}
+.card{background:#fff;border:1px solid #DADDE3;border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.card.sum{flex:2 1 520px}
+.card.yours{flex:1 1 300px;background:#EAF0FF;border-color:#BFD0FB}
+h2{margin:0;font-size:15px;font-weight:700}
+.yours h2{color:#1A3FA0}
+.card ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55;display:flex;flex-direction:column;gap:4px}
+.yours a{font-size:14px;line-height:1.4;text-decoration:none}
+.yours .note{font-size:12px;line-height:1.45;color:#2B3A66}
+.counts{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.cols{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+nav{flex:1 1 280px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.seg{display:flex;background:#EEF0F3;border-radius:8px;padding:2px}
+.seg button{flex:1 1 auto;white-space:nowrap;padding:0 8px;min-height:36px;border:0;border-radius:6px;background:transparent;color:#4A505C;font-size:13px;font-weight:600}
+.seg button[aria-checked=true]{background:#fff;color:#16181D;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.list{display:flex;flex-direction:column;gap:2px}
+.list a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;text-decoration:none;color:#16181D}
+.list a:hover{background:#EEF0F3}
+.list a.mine{background:#EAF0FF}
+.list .n{width:22px;font-size:12px;font-weight:700;color:#5B6270;flex:none}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.list .txt{flex:1;min-width:0;font-size:13px;line-height:1.35}
+.list .txt b{font-weight:600}
+.list .sub{color:#5B6270}
+.badge{font-weight:700;border-radius:999px;flex:none}
+.list .badge{font-size:11px;padding:2px 7px}
+.skiplink{font-size:12px;color:#5B6270;padding:0 10px}
+.empty{font-size:14px;color:#4A505C;padding:9px 10px}
+main{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:16px}
+article{background:#fff;border:1px solid #DADDE3;border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
+article.mine{border:2px solid #2457D6;box-shadow:0 6px 18px rgba(36,87,214,.12)}
+article:focus{outline:none}
+.head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.head .cat{padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.head .when,.head .match{font-size:13px;color:#5B6270;font-variant-numeric:tabular-nums}
+.grow{flex:1}
+.head .badge{font-size:12px;padding:3px 10px}
+h3{margin:0;font-size:20px;line-height:1.25;overflow-wrap:anywhere}
+blockquote{margin:0;padding:10px 14px;background:#F5F6F8;border-radius:8px;font-size:14px;line-height:1.5;color:#2B2F38;overflow-wrap:anywhere}
+.why{font-size:13px;color:#4A505C;overflow-wrap:anywhere}
+.block{display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.block b{font-size:14px}
+.block ol,.block ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:2px}
+.foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #ECEEF1;padding-top:12px}
+.foot .lbl{font-size:13px;color:#4A505C}
+.foot code.cmd{padding:6px 10px;background:#16181D;color:#E9ECF1;border-radius:7px;overflow-wrap:anywhere}
+.foot button{min-height:32px;padding:0 12px;border:1px solid #C4C9D2;border-radius:7px;background:#fff;font-size:12px;font-weight:600;color:#16181D}
+.foot a{font-size:13px;text-decoration:none}
+#skipped{font-size:13px;color:#5B6270;padding:4px;display:flex;flex-direction:column;gap:2px}
+.keys{font-size:12px;color:#5B6270;padding:0 10px}
+@media (min-width:960px){nav{position:sticky;top:16px;max-height:calc(100vh - 32px)}.list{overflow-y:auto;min-height:0}}
+@media (max-width:600px){#top{padding:24px 16px 60px}h1{font-size:28px}article{padding:18px 16px}.card{padding:16px 18px}}
+</style>
+</head>
+<body>
+<svg id="logo" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M10 6V3.8" stroke="#16181D" stroke-width="1.4"></path><circle cx="10" cy="2.6" r="2" fill="#2F9E62"></circle><rect x="2" y="6" width="16" height="12" rx="4" fill="#16181D"></rect><circle cx="8" cy="12" r="1.2" fill="#fff"></circle><circle cx="12" cy="12" r="1.2" fill="#fff"></circle></svg>
+<div id="top"><div class="wrap" id="app"></div></div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+  // Every piece of meeting text goes in through text nodes, never as HTML.
+  var D;
+  try { D = JSON.parse(document.getElementById("data").textContent); }
+  catch (e) { document.getElementById("app").textContent = "This page's data is broken: " + e.message; return; }
+  var CATS = {
+    bug: ["Bug", "bugs", "#FDE8E6", "#A01B10", "#D64545"],
+    feature: ["Feature", "features", "#E6EDFF", "#2347C4", "#2457D6"],
+    improvement: ["Improvement", "improvements", "#E2F4EF", "#0B6553", "#1E9E7A"],
+    desire: ["Desire", "desires", "#F1E8FB", "#6B33B0", "#8A55D0"],
+    goal: ["Goal", "goals", "#FCEEDD", "#8A4705", "#C2700E"]
+  };
+  var OWN = {
+    you: ["Yours", "You", "#2457D6", "#fff"],
+    others: ["Others", "Others", "#E3E5E9", "#2B2F38"],
+    unassigned: ["Unassigned", "None", "#EEF0F3", "#4A505C"]
+  };
+
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    for (var k in attrs || {}) {
+      if (k === "style") for (var s in attrs.style) el.style[s] = attrs.style[s];
+      else if (k === "on") for (var e in attrs.on) el.addEventListener(e, attrs.on[e]);
+      else el.setAttribute(k, attrs[k]);
+    }
+    for (var i = 2; i < arguments.length; i++) add(el, arguments[i]);
+    return el;
+  }
+  function add(el, c) {
+    if (c == null || c === false) return;
+    if (Array.isArray(c)) c.forEach(function (x) { add(el, x); });
+    else el.appendChild(typeof c === "object" ? c : document.createTextNode(String(c)));
+  }
+  // `code` spans in the report's text become <code>, still as text.
+  function rich(s) {
+    return String(s == null ? "" : s).split("`").map(function (bit, i) { return i % 2 ? h("code", null, bit) : bit; });
+  }
+  function cat(p) { return CATS[p.category] || [p.category || "Item", p.category || "items", "#EEF0F3", "#4A505C", "#8A909C"]; }
+  function own(p) { return OWN[p.owner] || OWN.unassigned; }
+  function quote(q) { return q ? ["“" + q.text + "”", " · " + q.speaker + ", " + q.time] : null; }
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+
+  var m = D.meeting || {}, parts = D.parts || [], skipped = D.skipped || [];
+  parts.forEach(function (p, i) { p.n = i + 1; p.id = "part-" + (i + 1); });
+  var mine = parts.filter(function (p) { return p.owner === "you"; });
+  var none = parts.filter(function (p) { return p.owner !== "you" && p.owner !== "others"; });
+  var app = document.getElementById("app");
+  document.title = (m.title || "Meeting") + " · meeting report";
+
+  // Header
+  var meta = [m.date, m.length, m.speakers, m.shared, plural(parts.length, "part", "parts") + (skipped.length ? ", " + skipped.length + " skipped" : "")]
+    .filter(Boolean).join(" · ");
+  app.appendChild(h("header", null,
+    h("div", { class: "brand" }, document.getElementById("logo"), "Recorder meeting report · written by Claude"),
+    h("h1", null, m.title || "Meeting"),
+    h("div", { class: "meta" }, meta, m.report ? [" · ", h("code", null, m.report)] : null)));
+
+  // Summary, Yours, counts
+  var counts = h("div", { class: "counts" });
+  Object.keys(CATS).forEach(function (k) {
+    var n = parts.filter(function (p) { return p.category === k; }).length;
+    if (n) counts.appendChild(h("span", { class: "pill", style: { background: CATS[k][2], color: CATS[k][3] } }, plural(n, CATS[k][0].toLowerCase(), CATS[k][1])));
+  });
+  app.appendChild(h("section", { class: "summary", "aria-label": "Summary" },
+    h("div", { class: "card sum" }, h("h2", null, "Summary"),
+      h("ul", null, (D.summary || []).map(function (s) { return h("li", null, rich(s)); }))),
+    parts.length ? h("div", { class: "card yours" },
+      h("h2", null, "Yours: " + plural(mine.length, "item", "items")),
+      mine.map(function (p) { return h("a", { href: "#" + p.id }, p.n + " · " + p.title); }),
+      h("div", { class: "note" }, mine.length ? "You said you'd take these, or agreed when asked." : "Nothing in this meeting was taken on by you.")) : null,
+    counts));
+
+  var mainEl = h("main", { "aria-label": "Parts" });
+  if (!parts.length) {
+    mainEl.appendChild(h("div", { class: "card" }, "Nothing to triage in this meeting."));
+    if (skipped.length) mainEl.appendChild(skippedBlock());
+    app.appendChild(h("div", { class: "cols" }, mainEl));
+    return;
+  }
+
+  // Navigation
+  var filter = "all";
+  var btns = {};
+  function segBtn(key, label, n) {
+    btns[key] = h("button", { type: "button", role: "radio", "aria-checked": String(key === "all"), on: { click: function () { setFilter(key); } } }, label + " " + n);
+    return btns[key];
+  }
+  var list = h("div", { class: "list" });
+  var listEmpty = h("div", { class: "empty", hidden: "" }, "No items here.");
+  var navEl = h("nav", { "aria-label": "Items" },
+    h("div", { class: "seg", role: "radiogroup", "aria-label": "Show" }, segBtn("all", "All", parts.length), segBtn("mine", "Yours", mine.length), segBtn("todo", "Unassigned", none.length)),
+    list, listEmpty,
+    skipped.length ? h("a", { class: "skiplink", href: "#skipped" }, "Skipped: " + skipped.map(function (s) { return s.start + "–" + s.end; }).join(", ")) : null,
+    h("div", { class: "keys" }, "Keys: j next · k previous · y Yours"));
+
+  var mainEmpty = h("div", { class: "card", hidden: "" }, "No items here.");
+  mainEl.appendChild(mainEmpty);
+  parts.forEach(function (p) {
+    var c = cat(p), o = own(p), isMine = p.owner === "you";
+    p.link = h("a", { href: "#" + p.id, class: isMine ? "mine" : "" },
+      h("span", { class: "n" }, p.n),
+      h("span", { class: "dot", "aria-hidden": "true", style: { background: c[4] } }),
+      h("span", { class: "txt" }, h("b", null, p.title), h("br"), h("span", { class: "sub" }, c[0] + " · " + p.start + "–" + p.end)),
+      h("span", { class: "badge", style: { background: o[2], color: o[3] } }, o[1]));
+    list.appendChild(p.link);
+
+    var copy = h("button", { type: "button" }, "Copy");
+    var cmd = String(p.handoff || "").replace(/`/g, "");
+    copy.addEventListener("click", function () {
+      copyText(cmd);
+      copy.textContent = "Copied";
+      clearTimeout(copy.t);
+      copy.t = setTimeout(function () { copy.textContent = "Copy"; }, 2000);
+    });
+    p.prev = h("a", { href: "#top" }, "↑ Previous");
+    p.next = h("a", { href: "#top" }, "Next ↓");
+    var ownerWhy = p.owner === "you" || p.owner === "others"
+      ? [o[0] + ": ", quote(p.ownerQuote)]
+      : "Nobody took this on.";
+    p.article = h("article", { id: p.id, tabindex: "-1", class: isMine ? "mine" : "", "aria-labelledby": p.id + "-t" },
+      h("div", { class: "head" },
+        h("span", { class: "cat", style: { background: c[2], color: c[3] } }, c[0]),
+        h("span", { class: "when" }, p.n + " · " + p.start + "–" + p.end),
+        p.matches ? h("span", { class: "match" }, "matches " + p.matches) : null,
+        h("span", { class: "grow" }),
+        h("span", { class: "badge", style: { background: o[2], color: o[3] } }, o[0])),
+      h("h3", { id: p.id + "-t" }, p.title),
+      (p.quotes || []).map(function (q) { return h("blockquote", null, quote(q)); }),
+      h("div", { class: "why" }, ownerWhy),
+      (p.blocks || []).map(function (b) {
+        return h("div", { class: "block" },
+          b.text != null ? h("div", null, h("b", null, b.label + ": "), rich(b.text)) : h("b", null, b.label),
+          b.items ? h(b.ordered ? "ol" : "ul", null, b.items.map(function (s) { return h("li", null, rich(s)); })) : null);
+      }),
+      h("div", { class: "foot" },
+        h("span", { class: "lbl" }, "Hand-off"), h("code", { class: "cmd" }, cmd), copy,
+        h("span", { class: "grow" }), p.prev, p.next));
+    mainEl.appendChild(p.article);
+  });
+  if (skipped.length) mainEl.appendChild(skippedBlock());
+  app.appendChild(h("div", { class: "cols" }, navEl, mainEl));
+
+  function skippedBlock() {
+    return h("div", { id: "skipped" }, h("b", null, "Skipped"),
+      skipped.map(function (s) { return h("div", null, s.start + "–" + s.end + " · " + s.what); }));
+  }
+  function shown(p) {
+    return filter === "all" || (filter === "mine" && p.owner === "you") || (filter === "todo" && p.owner !== "you" && p.owner !== "others");
+  }
+  function visible() { return parts.filter(shown); }
+  function setFilter(f) {
+    filter = f;
+    for (var k in btns) btns[k].setAttribute("aria-checked", String(k === f));
+    var vis = visible();
+    parts.forEach(function (p) { var on = shown(p); p.link.hidden = !on; p.article.hidden = !on; });
+    vis.forEach(function (p, i) {
+      p.prev.setAttribute("href", "#" + (i > 0 ? vis[i - 1].id : "top"));
+      p.next.setAttribute("href", "#" + (i < vis.length - 1 ? vis[i + 1].id : "top"));
+    });
+    listEmpty.hidden = mainEmpty.hidden = vis.length > 0;
+  }
+  setFilter("all");
+
+  function current(vis) {
+    var at = -1;
+    vis.forEach(function (p, i) { if (p.article.getBoundingClientRect().top <= 40) at = i; });
+    return at;
+  }
+  function go(p) {
+    history.replaceState(null, "", "#" + p.id);
+    p.article.scrollIntoView({ block: "start" });
+    p.article.focus({ preventScroll: true });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    var vis = visible(), i = current(vis);
+    if (e.key === "j" && vis.length) go(vis[Math.min(i + 1, vis.length - 1)]);
+    else if (e.key === "k" && vis.length) go(vis[Math.max(i - 1, 0)]);
+    else if (e.key === "y") setFilter(filter === "mine" ? "all" : "mine");
+    else return;
+    e.preventDefault();
+  });
+  var start = document.getElementById(location.hash.slice(1));
+  if (start) start.scrollIntoView({ block: "start" });
+
+  function copyText(s) {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).catch(fallback);
+    else fallback();
+    function fallback() {
+      var t = h("textarea", { style: { position: "fixed", opacity: "0" } }, s);
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); } catch (x) {}
+      t.remove();
+    }
+  }
+});
+</script>
+<!-- The data block stays last: scripts/preview.sh keeps everything up to its first line. -->
+<script type="application/json" id="data">
+{"meeting":{"title":"Weekly product sync","date":"2026-12-11","length":"52:10","speakers":"Me + Others","shared":"window","report":"meetings/2026-12-11-weekly-product-sync.md"},
+"summary":["One bug in the HUD and one improvement to naming recordings, both ready for an agent.","Meeting recording itself was asked for: proposed as a new feature.","Codex support came up again: matches BL-07, not added twice."],
+"parts":[
+{"category":"bug","start":"02:05","end":"04:40","title":"HUD timer keeps running after Stop","quotes":[{"text":"The HUD timer keeps running after I stop, it just counts on.","speaker":"Others","time":"04:12"}],"owner":"you","ownerQuote":{"text":"I'll take the timer one.","speaker":"Me","time":"04:35"},"blocks":[{"label":"Instructions","ordered":true,"items":["Reproduce: start a recording, press Stop in the HUD, watch the timer.","Look in `app/Sources/Capture/RecordingSession.swift` and the HUD view (feature 005).","Write a failing test that stopping the session stops the timer, then fix it.","Run `scripts/rebuild.sh test`."]}],"handoff":"/bug"},
+{"category":"improvement","start":"04:40","end":"09:15","title":"Rename recordings from the Recordings window","matches":"BL-04","quotes":[{"text":"It would be great to rename recordings, the first sentence is usually 'okay so'.","speaker":"Others","time":"06:02"}],"owner":"unassigned","blocks":[{"label":"Instructions","items":["Now: the title is the first phrase cut to 60 characters (001).","Wanted: rename in place in the Recordings window, saved to `manifest.json`, shown by `/recorder:list`.","Update the title test in `PackageTests`."]}],"handoff":"tick BL-04, then /feature new"},
+{"category":"desire","start":"17:30","end":"21:00","title":"Work with Codex too","matches":"BL-07","quotes":[{"text":"I'd love it to work with Codex one day.","speaker":"Others","time":"18:20"}],"owner":"unassigned","blocks":[{"label":"Before anyone codes","items":["Which agent first? Does it speak MCP, or does it need its own adapter?"]}],"handoff":"add this meeting as a source on BL-07"}],
+"skipped":[{"start":"00:00","end":"02:05","what":"small talk before the agenda"}]}
+</script>
+</body>
+</html>

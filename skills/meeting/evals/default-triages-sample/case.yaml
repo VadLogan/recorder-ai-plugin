@@ -1,0 +1,7 @@
+schema_version: "1.1"
+# Needs the recorder MCP server from recorder-ai-mac (036 or later) with RECORDER_DIR holding a copy of schema/fixtures/sample-meeting as 01JEMX7Q2B4C6D8E9F0G1H2J3K. The run's folder is the signup app plus backlog.md.
+name: default-triages-sample
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Loads the sample meeting with get_meeting, opens its reply with the "Opened meeting" line, and writes meetings/2026-12-08-thanks-for-joining-can-you-share.md with three parts in time order: a bug (short password shows undefined under the button, should say "Password must be at least 8 characters" under the password field), an improvement (Create account button blue like Sign in, owner You) and an improvement (keep the email after a failed attempt, matches BL-02). The opening (sharing the page) and the closing (check again next week) are listed as skipped. The bug's instructions point at src/validate.ts and a failing test first. Next to it, it writes meetings/2026-12-08-thanks-for-joining-can-you-share.html, the preview page whose data has the same three parts, owners and skipped ranges and no http URL, opens it and gives its path. It then asks which parts to start and changes no code.
