@@ -5,6 +5,8 @@ Two cases on the sample meeting from recorder-ai-mac (`schema/fixtures/sample-me
 - `default-triages-sample`: report, parts, owners, duplicate, then asks which to start.
 - `lazy-keeps-existing-report`: no questions, an existing report is kept and the new one gets `-2`, assumptions listed.
 
+Both also check the preview page (041) next to the report: its data has the three parts with the right owners, it has no http URL, and the reply gives its path. The page's escaping is checked without a model by `python3 skills/meeting/scripts/test_preview.py` (headless Chrome).
+
 ## Running them
 
 `claude plugin eval` (2.1.300) won't take an eval dir inside `skills/`, and its sandbox doesn't pass `RECORDER_MCP` to the server, so run them from a scratch copy:

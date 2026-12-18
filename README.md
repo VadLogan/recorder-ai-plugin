@@ -21,8 +21,8 @@ Install Recorder.app in /Applications first (the MCP server ships inside it), th
 | `/recorder:last 2` | Only mark 2 of the latest recording (several: `2 3`). Named marks are done even if already marked done. |
 | `/recorder:last <id> [marks] lazy` | A specific recording and marks; `lazy` works without questions and lists its assumptions. |
 | `/recorder:list` | Pick a recording from the list, then as `last`. |
-| `/recorder:meeting` | Latest meeting (a call recorded with Meeting in the capture bar) → a report in `meetings/<date>-<slug>.md`: one part per topic, each a bug, feature, improvement, desire or goal, with an owner, quotes and instructions; then asks which parts to start. Changes no code until you pick one. |
-| `/recorder:meeting <id> lazy` | A specific meeting; `lazy` writes the report without questions, starts nothing and lists its assumptions. |
+| `/recorder:meeting` | Latest meeting (a call recorded with Meeting in the capture bar) → a report in `meetings/<date>-<slug>.md`: one part per topic, each a bug, feature, improvement, desire or goal, with an owner, quotes and instructions, plus the same report as a page (`.html` next to it) that opens in the browser; then asks which parts to start. Changes no code until you pick one. |
+| `/recorder:meeting <id> lazy` | A specific meeting; `lazy` writes the report and page without questions or opening the page, starts nothing and lists its assumptions. |
 
 A recording with marks (a click or drawing you made while recording, with the words for it) is done per mark: the agent states the task per mark, implements the marks not done yet, verifies with unit tests, reports each mark and marks the finished ones done in Recorder. Marking marks done is the only thing the plugin writes to Recorder.
 

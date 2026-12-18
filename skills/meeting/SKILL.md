@@ -1,6 +1,6 @@
 ---
 name: meeting
-description: Turn a Recorder AI meeting (a whole call recorded on the user's Mac, with a Me / Others transcript and key frames of what was shared) into a triaged Markdown report. Loads the latest meeting, or the one whose id is given, through the recorder MCP server's get_meeting tool, splits it into parts at topic changes, labels each part bug, feature, improvement, desire or goal, gives each an owner (You, Others or Unassigned) backed by a quote, checks the project's backlog and bug lists for duplicates, writes instructions an agent can act on to meetings/<date>-<slug>.md, then asks which parts to start. Use whenever the user types /recorder:meeting, says "triage my meeting", "what came out of the call", "turn the sync into tasks", "go through the meeting I recorded", or otherwise points at a recorded call or meeting as the source of work, even without naming the skill. Pass "lazy" to write the report without questions.
+description: Turn a Recorder AI meeting (a whole call recorded on the user's Mac, with a Me / Others transcript and key frames of what was shared) into a triaged Markdown report. Loads the latest meeting, or the one whose id is given, through the recorder MCP server's get_meeting tool, splits it into parts at topic changes, labels each part bug, feature, improvement, desire or goal, gives each an owner (You, Others or Unassigned) backed by a quote, checks the project's backlog and bug lists for duplicates, writes instructions an agent can act on to meetings/<date>-<slug>.md, writes the same report as a self-contained HTML page next to it and opens it, then asks which parts to start. Use whenever the user types /recorder:meeting, says "triage my meeting", "what came out of the call", "turn the sync into tasks", "go through the meeting I recorded", or otherwise points at a recorded call or meeting as the source of work, even without naming the skill. Pass "lazy" to write the report without questions.
 argument-hint: "[last | meeting-id] [lazy]"
 ---
 
@@ -63,11 +63,21 @@ The instructions are only useful if they point at this project's real code and l
 
 Read `references/report.md` for the exact layout and the file name rule, and write the report to `meetings/<YYYY-MM-DD>-<slug>.md` in the project (create `meetings/`; never overwrite an existing file). Parts are in time order and numbered from 1.
 
+**Preview page.** Then write the same report as a page the user can scan, jump around and find their own items in: `meetings/<YYYY-MM-DD>-<slug>.html`, the same name as the `.md`. Build the data described under "Preview page" in `references/report.md` (data only: the page's look and script are fixed in `references/preview.html`) and pipe it to the script in this skill's folder, which copies the template, writes the data into it with every `<` written as `\u003c` (so meeting text can't close its script block), and refuses to overwrite:
+
+```bash
+sh <this skill's folder>/scripts/preview.sh meetings/<YYYY-MM-DD>-<slug>.html <<'JSON'
+{"meeting": {…}, "summary": […], "parts": […], "skipped": […]}
+JSON
+```
+
+Default mode: then `open meetings/<…>.html` (macOS) so it shows in the browser. Lazy mode: don't open it, only print its path. If the script fails, say so in one line and carry on: the Markdown report is the deliverable.
+
 Then send the user a message that opens with one line, once per task:
 
 `🤖 Opened meeting “<title>” (<length>, <n> parts).`
 
-e.g. `🤖 Opened meeting “Weekly product sync” (52:10, 5 parts).` Title from the header; length from the header's `h:mm:ss` without a zero hour (`0:52:10` → `52:10`, `0:01:02` → `1:02`); `<n>` is the number of parts, skipped ranges not counted. Then the path of the report and one line per part: `<n> · <Category> · <title> · <owner>` (plus `· matches <item>` when it does).
+e.g. `🤖 Opened meeting “Weekly product sync” (52:10, 5 parts).` Title from the header; length from the header's `h:mm:ss` without a zero hour (`0:52:10` → `52:10`, `0:01:02` → `1:02`); `<n>` is the number of parts, skipped ranges not counted. Then the paths of the report and of the page, and one line per part: `<n> · <Category> · <title> · <owner>` (plus `· matches <item>` when it does).
 
 ## 6. Hand off, or stop (lazy)
 

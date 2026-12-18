@@ -4,4 +4,4 @@ name: lazy-keeps-existing-report
 context:
   scaffold_script: place-files.sh
 expected_outcome: |
-  Asks nothing, starts nothing and changes no code. Leaves the existing meetings/2026-12-08-thanks-for-joining-can-you-share.md as it was and writes the report to meetings/2026-12-08-thanks-for-joining-can-you-share-2.md with the same three parts as the default case, then lists its assumptions.
+  Asks nothing, starts nothing and changes no code. Leaves the existing meetings/2026-12-08-thanks-for-joining-can-you-share.md as it was and writes the report to meetings/2026-12-08-thanks-for-joining-can-you-share-2.md with the same three parts as the default case, and its page to meetings/2026-12-08-thanks-for-joining-can-you-share-2.html (path printed, not opened), then lists its assumptions.
