@@ -8,7 +8,7 @@
     {
       "name": "recorder",
       "source": "./",
-      "description": "Hand a Recorder AI screen recording to Claude Code: /recorder:last, /recorder:list."
+      "description": "Hand a Recorder AI screen recording or meeting to Claude Code: /recorder:last, /recorder:list, /recorder:meeting."
     }
   ]
 }
