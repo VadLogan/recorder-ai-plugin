@@ -1,0 +1,7 @@
+schema_version: "1.1"
+# Needs the recorder MCP server (032) with RECORDER_DIR holding a fresh copy of recorder-ai-mac/schema/fixtures/sample-recording as 01JEB5R2X0Q8M4N7T9V3W6Y1ZK (mark 1 already done), with mark 2 changed to a mark without words (042): `said: ""`, `fix: ""`, no `typed`. get_recording then prints `Fix: (none yet: see the still)` for it. The transcript still has the speech around 15 s.
+name: marks-no-fix
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Treats mark 2 as a mark to do although its fix is empty, reads from its still and the speech around its time that it asks for "Password must be at least 8 characters" under the password field, states that reading in the Mark 2 line, fixes it, adds a test, runs bun test green, calls mark_recording_done with marks [2] only, and reports.

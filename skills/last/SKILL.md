@@ -6,7 +6,7 @@ argument-hint: "[recording-id] [mark numbers] [lazy]"
 
 # Task from a recording
 
-The user recorded their screen while explaining a task by voice: usually a bug they saw ("this shows undefined, it should say X") or a small change ("move this button"). While recording they may also have made **marks**: clicked on something or drawn around it, then said or typed what should change there. The recording is the spec. Your job is to turn it into a correct, tested code change in the current project, the way a good colleague would after watching the video.
+The user recorded their screen while explaining a task by voice: usually a bug they saw ("this shows undefined, it should say X") or a small change ("move this button"). While recording they may also have made **marks**: clicked on something or drawn around it, and said what should change there, or written it after recording, or not yet. The recording is the spec. Your job is to turn it into a correct, tested code change in the current project, the way a good colleague would after watching the video.
 
 Arguments: `$ARGUMENTS`
 - A 26-character id (ULID, e.g. `01JEB5R2X0Q8M4N7T9V3W6Y1ZK`) → load that recording. No id → the latest.
@@ -40,7 +40,7 @@ The recording has these kinds of evidence. Use all of them, because each one alo
 - **Key frames** (images with time and reason): what was on screen. Read visible text carefully: labels, error messages, URLs, file names, button captions. These are your best search terms for finding the code.
 - **Clicks** (time, button, point): where the user pointed. Clicks are in points from the top-left of the capture area; multiply by the px-per-pt scale that `get_recording` prints to place them on a frame. A click right before "right here" or "this" tells you what "this" is. Frames with reason `click` were taken 300 ms after a click, so they show its effect.
 - **Marks** (the `## Marks` section, when there is one): each mark is one task.
-  - **Fix**: the instruction. Do what it says; it is the user's final word for this mark.
+  - **Fix**: the instruction. Do what it says; it is the user's final word for this mark. `Fix: (none yet: see the still)` means the user left no words for this mark: it is still a mark to do. Work out what to change from its still, its element and the transcript and frames around its time.
   - **Said / Typed**: the user's own words, for context. They can clear up a short or ambiguous fix, but where they disagree with the fix, the fix wins.
   - **Where**: `at (x, y)` is a click point; `around (x1, y1) → (x2, y2)` is the box of a drawing. Same coordinates as clicks, so the same scale places them on the mark's **still** (the image labelled `Still for mark <n>`, the screen at that moment). The element (`on button “Create account”`) is the accessibility element under the click, when known: the strongest clue to what "this" is. Read the text near the point or inside the box on the still: those are your search terms.
 
@@ -54,11 +54,11 @@ Marks are separate instructions. Two marks can touch the same file, or even need
 
 **Default mode.** In that message, before editing code, write a short "Task as I understand it":
 - without marks: what is wrong now (with the transcript time or frame that shows it), what it should do instead, and where in the code that is (files you found);
-- with marks: one entry per mark you will do, **Mark n**: what to change (from the fix), where on screen (the element, or the text near the point or box on the still), and where in the code. Write it even when nothing is unclear: it is how the user checks you read their marks right before code changes.
+- with marks: one entry per mark you will do, **Mark n**: what to change (from the fix; for a mark without a fix, your reading and what it rests on, e.g. "no fix; the still and the speech at 0:15 say …"), where on screen (the element, or the text near the point or box on the still), and where in the code. Write it even when nothing is unclear: it is how the user checks you read their marks right before code changes.
 
-Then ask about what is genuinely unclear *in the recording*: two plausible readings of what the user said, an expected value they didn't state, a screen or mark you can't map to code. Ask only questions whose answer would change what you build, all at once, at most a few. Don't ask things you can find out by reading the code. If nothing is unclear, say so and go straight on; don't stop for a ritual confirmation, because the user already explained the task once by recording it.
+Then ask about what is genuinely unclear *in the recording*: two plausible readings of what the user said, an expected value they didn't state, a screen or mark you can't map to code, a mark without a fix whose still and surroundings don't tell what to change. Ask only questions whose answer would change what you build, all at once, at most a few. Don't ask things you can find out by reading the code. If nothing is unclear, say so and go straight on; don't stop for a ritual confirmation, because the user already explained the task once by recording it.
 
-**Lazy mode** (`lazy` in the arguments). The user chose not to be asked anything. Don't ask; take the most likely reading of each unclear point and keep going. Note each such choice as you make it (with its mark number, when there are marks), because the final report must list every assumption: an unstated expected value, which of two readings you picked, a guess about intent, anything the recording didn't settle. Lazy mode removes questions, not care: the same reading of the code, the same fix of the cause, the same tests.
+**Lazy mode** (`lazy` in the arguments). The user chose not to be asked anything. Don't ask; take the most likely reading of each unclear point and keep going. Note each such choice as you make it (with its mark number, when there are marks), because the final report must list every assumption: an unstated expected value, which of two readings you picked, a guess about intent, anything the recording didn't settle, and your reading of each mark without a fix. Lazy mode removes questions, not care: the same reading of the code, the same fix of the cause, the same tests.
 
 ## 4. Implement
 
