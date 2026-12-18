@@ -22,7 +22,7 @@ Install Recorder.app in /Applications first (the MCP server ships inside it), th
 | `/recorder:last <id> [marks] lazy` | A specific recording and marks; `lazy` works without questions and lists its assumptions. |
 | `/recorder:list` | Pick a recording from the list, then as `last`. |
 
-A recording with marks (a click or drawing you made while recording, with the words for it) is done per mark: the agent states the task per mark, implements the marks not done yet, verifies with unit tests, reports each mark and marks the finished ones done in Recorder. Marking marks done is the only thing the plugin writes to Recorder.
+A recording with marks (a click or drawing you made while recording, with words said then or written after, or none yet) is done per mark: the agent states the task per mark, implements the marks not done yet, verifies with unit tests, reports each mark and marks the finished ones done in Recorder. Marking marks done is the only thing the plugin writes to Recorder.
 
 If the project has no tests, the agent doesn't add a framework on its own: it stops after the change and recommends a test setup.
 
