@@ -21,7 +21,7 @@ Call `get_recording` from the `recorder` MCP server (its full name looks like `m
 
 - **"No recordings yet"** → tell the user to record one with Recorder and stop.
 - **Tool missing or the server fails to start** → tell the user the plugin can't reach Recorder: install Recorder.app in /Applications, or set `RECORDER_MCP` to the server binary, then restart Claude Code. Stop.
-- **Any other tool error** (unknown id, no such mark, no marks in this recording, still processing, "update Recorder") → pass it on as is and stop.
+- **Any other tool error** (unknown id, no such mark, no marks in this recording, still processing, the newest one is being made secure, "update Recorder") → pass it on as is and stop.
 
 Don't print the images' data or re-dump the whole tool output; the user has seen their own recording.
 
@@ -45,6 +45,8 @@ The recording has these kinds of evidence. Use all of them, because each one alo
   - **Where**: `at (x, y)` is a click point; `around (x1, y1) → (x2, y2)` is the box of a drawing. Same coordinates as clicks, so the same scale places them on the mark's **still** (the image labelled `Still for mark <n>`, the screen at that moment). The element (`on button “Create account”`) is the accessibility element under the click, when known: the strongest clue to what "this" is. Read the text near the point or inside the box on the still: those are your search terms.
 
 Line it all up by time. "It says undefined" at 11 s plus a click at 10.8 s plus the frame after it usually pins down exactly one element. With marks, the transcript and frames are context for every mark: a fix like "right here, it just says undefined" names a symptom, and the rest of the recording often says what it should be instead.
+
+**Hidden on purpose.** A header line `Hidden on purpose: …` means the user removed secrets or personal data before handing the recording over. Areas in the images are blurred or covered, and placeholders such as `[api key]`, `[email]` or `[hidden]` stand where the text was. None of that is part of the task or a bug in the app: don't guess the value, don't ask for it, and never put a placeholder into the product as if it were the real text. If the change needs a hidden value, build the rest, leave one clearly marked place for it that doesn't show users something broken, and name that place in the report under "Not checked".
 
 Then find it in the code: search the project for the on-screen text, labels, routes or component names you read in the frames and stills. If the visible text doesn't appear in the source (translations, generated text), search for nearby or partial strings, then follow the data. Read enough of the surrounding code to know the actual cause before you change anything. The recording shows a symptom; fix the cause.
 
