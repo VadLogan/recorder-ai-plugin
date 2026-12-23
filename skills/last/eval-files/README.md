@@ -12,3 +12,5 @@ To check that the skill really fixes what the marks point at, it needs code matc
 The cases need the recorder MCP server (recorder-ai-mac `mcp/`) with `RECORDER_DIR` set to a fresh library per run, because `mark_recording_done` writes `progress.json`. Each case's `case.yaml` says which copy of the fixture it needs.
 
 It is shared by every mark case, so a change to the app changes all of them. Keep it in step with the sample recording.
+
+`hidden-on-purpose` is the exception: it brings its own `recording/`, a longer take of the same page with the email addresses hidden (047), and needs a server that prints the `Hidden on purpose:` line.

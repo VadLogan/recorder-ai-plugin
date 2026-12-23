@@ -20,9 +20,11 @@ Call `get_meeting` from the `recorder` MCP server (full name like `mcp__plugin_r
 
 - **"no meetings yet"** → tell the user to record one with Recorder (Meeting in the capture bar) and stop.
 - **Tool missing or the server fails to start** → tell the user the plugin can't reach Recorder: install Recorder.app in /Applications, or set `RECORDER_MCP` to the server binary, then restart Claude Code. Stop.
-- **Any other tool error** (not a meeting id, a recording's or a guide's id, still processing, "update Recorder") → pass it on as is and stop.
+- **Any other tool error** (not a meeting id, a recording's or a guide's id, still processing, the newest one is being made secure, "update Recorder") → pass it on as is and stop.
 
 The result opens with a header (`🤖 Recorder meeting · “<title>”`, then `<h:mm:ss> · <shared> · Me + Others… `, then `id <id>, recorded <createdAt>`), a line on who Me and Others are, the transcript as `[<m:ss>] Me: …` / `[<m:ss>] Others: …`, and up to 20 key frames of what was shared. Don't re-dump it; the user was in the call.
+
+A header line `Hidden on purpose: …` means the user removed secrets or personal data from the meeting: areas in the frames are blurred or covered, and placeholders such as `[phone]` or `[api key]` stand where the words were. Keep placeholders as they are in quotes. Don't guess the value, don't ask for it, and don't make a part or an unclear point out of it.
 
 ## 2. Split into parts
 
